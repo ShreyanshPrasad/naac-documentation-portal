@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MainLayout } from "@/components/layout/main-layout";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Toaster } from "@/components/ui/sonner";
@@ -53,6 +54,7 @@ export default function RootLayout({
           <MainLayout>{children}</MainLayout>
           <Toaster />
         </AppProviders>
+        <SpeedInsights />
       </body>
     </html>
   );
