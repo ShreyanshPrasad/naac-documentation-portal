@@ -6,6 +6,8 @@ import { H1, Lead, Muted } from "@/components/ui/typography";
 import { findChildFolderByName, getRootFolderId } from "@/services/google-drive";
 
 export const metadata = { title: "NAAC" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 interface NaacPageProps {
   params: Promise<{ folderPath?: string[] }>;
@@ -23,26 +25,16 @@ const sampleFolders = [
   { id: "naac-7", name: "Criterion 7 — Best Practices", itemCount: 5, modifiedTime: "2026-06-03" },
 ];
 
-/**
- * Optional catch-all (`[[...folderPath]]`) so `/naac` and
- * `/naac/<id>/<id>/...` share one implementation — each path segment is
- * a live Google Drive folder ID, never a hardcoded one.
- *
- * The Drive root contains NAAC and IQAC as sibling subfolders, so at
- * the section's own top level (`folderPath` empty) this looks up its
- * name (config/drive-sections.ts — the same source searchDrive() reads)
- * under the root via findChildFolderByName. Once already nested,
- * though, the URL's last segment already names the folder directly —
- * re-running that lookup on every click into a subfolder was a real,
- * unnecessary extra network round trip (and a real source of
- * intermittent failures), so it's skipped entirely once folderPath is
- * non-empty.
- */
 export default async function NaacPage({ params }: NaacPageProps) {
   const { folderPath = [] } = await params;
 
   if (folderPath.length === 0) {
-    const naacFolder = await findChildFolderByName(getRootFolderId(), SECTION.name);
+    let naacFolder = null;
+    try {
+      naacFolder = await findChildFolderByName(getRootFolderId(), SECTION.name);
+    } catch {
+      naacFolder = null;
+    }
 
     if (!naacFolder) {
       return (

@@ -6,27 +6,24 @@ import { H1, Lead, Muted } from "@/components/ui/typography";
 import { searchDrive } from "@/services/google-drive";
 
 export const metadata = { title: "Search" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 interface SearchPageProps {
   searchParams: Promise<{ q?: string }>;
 }
 
-/**
- * A plain GET <form> — no client JS, no TanStack Query — submits to
- * `/search?q=...`. Next.js re-renders this Server Component with the
- * new searchParams, which runs searchDrive() and renders results. The
- * URL itself is the query state, which also makes a search
- * shareable/bookmarkable as a link.
- *
- * See services/google-drive.ts's searchDrive() doc comment: this
- * matches folder/file NAMES, not file contents (Drive's `fullText`
- * search) — a deliberate scope limit given the current Apps Script
- * backend.
- */
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q = "" } = await searchParams;
   const query = q.trim();
-  const results = query ? await searchDrive(query) : null;
+  let results = null;
+  if (query) {
+    try {
+      results = await searchDrive(query);
+    } catch {
+      results = { folders: [], files: [] };
+    }
+  }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6 sm:p-8">

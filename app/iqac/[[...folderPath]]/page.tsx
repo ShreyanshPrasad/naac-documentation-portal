@@ -6,6 +6,8 @@ import { H1, Lead, Muted } from "@/components/ui/typography";
 import { findChildFolderByName, getRootFolderId } from "@/services/google-drive";
 
 export const metadata = { title: "IQAC" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 interface IqacPageProps {
   params: Promise<{ folderPath?: string[] }>;
@@ -20,21 +22,16 @@ const sampleFolders = [
   { id: "iqac-4", name: "Action Taken Reports", itemCount: 11, modifiedTime: "2026-04-22" },
 ];
 
-/**
- * Mirrors app/naac exactly, one level down: at the section's own top
- * level (`folderPath` empty), looks for a child of the Drive root
- * named per config/drive-sections.ts (the same source searchDrive()
- * reads) via the shared findChildFolderByName, and browses that live
- * if found, falling back to sample content if not. Once already
- * nested, the URL's last segment already names the folder directly, so
- * that lookup — an extra network round trip — is skipped entirely
- * rather than re-run on every click into a subfolder.
- */
 export default async function IqacPage({ params }: IqacPageProps) {
   const { folderPath = [] } = await params;
 
   if (folderPath.length === 0) {
-    const iqacFolder = await findChildFolderByName(getRootFolderId(), SECTION.name);
+    let iqacFolder = null;
+    try {
+      iqacFolder = await findChildFolderByName(getRootFolderId(), SECTION.name);
+    } catch {
+      iqacFolder = null;
+    }
 
     if (!iqacFolder) {
       return (

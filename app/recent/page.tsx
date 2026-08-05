@@ -3,17 +3,19 @@ import { DriveFileGrid } from "@/components/explorer/drive-file-grid";
 import { EmptyState } from "@/components/ui/empty-state";
 import { H1, Lead, Muted } from "@/components/ui/typography";
 import { getRecentFiles } from "@/services/google-drive";
+import type { DriveFile } from "@/types/google-drive";
 
 export const metadata = { title: "Recent" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-/**
- * Live data via getRecentFiles() (services/google-drive.ts) — a
- * bounded crawl from the Drive root, since the Apps Script backend
- * doesn't expose a single whole-tree "recent files" query. See that
- * function's doc comment for the depth/completeness tradeoff.
- */
 export default async function RecentPage() {
-  const files = await getRecentFiles({ limit: 12, maxDepth: 2 });
+  let files: DriveFile[] = [];
+  try {
+    files = await getRecentFiles({ limit: 12, maxDepth: 2 });
+  } catch {
+    files = [];
+  }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6 sm:p-8">
@@ -29,7 +31,7 @@ export default async function RecentPage() {
       )}
 
       <Muted>
-        Scanned up to 2 folders deep from the Drive root — a file changed
+        Scanned up to 2 folders deep from the repository root — a file changed
         somewhere deeper in the tree may not appear here yet.
       </Muted>
     </div>
