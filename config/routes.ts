@@ -23,11 +23,11 @@ import type { RouteMeta } from "@/types/nav";
  */
 export const routes: RouteMeta[] = [
   { title: "Home", href: "/", icon: Home, showInNav: true, group: "primary" },
-  { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard, showInNav: true, group: "primary" },
+  //{ title: "Dashboard", href: "/dashboard", icon: LayoutDashboard, showInNav: true, group: "primary" },
   { title: "IQAC", href: "/iqac", icon: BookOpen, showInNav: true, group: "primary", noPrefetch: true },
-  { title: "NAAC", href: "/naac", icon: FolderTree, showInNav: true, group: "primary", noPrefetch: true },
+  { title: "NAAC", href: "/naac", icon: FolderTree, showInNav: true, group: "primary", noPrefetch: true },/*
   { title: "Recent", href: "/recent", icon: Clock, showInNav: true, group: "primary", noPrefetch: true },
-  { title: "Search", href: "/search", icon: Search, showInNav: true, group: "primary" },/*
+  { title: "Search", href: "/search", icon: Search, showInNav: true, group: "primary" },
   { title: "About", href: "/about", icon: Info, showInNav: true, group: "secondary" },
   { title: "Contact", href: "/contact", icon: Mail, showInNav: true, group: "secondary" },*/
   { title: "Settings", href: "/settings", icon: Settings, showInNav: true, group: "secondary" },

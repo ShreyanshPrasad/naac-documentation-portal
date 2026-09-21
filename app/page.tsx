@@ -159,6 +159,7 @@ export default function HomePage() {
                   IQAC Portal
                 </Link>
               </Button>
+              {/* --Hiding Search and Dashboard buttons--
               <Button size="lg" variant="ghost" asChild className="gap-2">
                 <Link href="/search">
                   <Search className="size-4" />
@@ -170,7 +171,7 @@ export default function HomePage() {
                   <LayoutDashboard className="size-4" />
                   Analytics
                 </Link>
-              </Button>
+              </Button>*/}
             </div>
 
             {/* Quick Metrics Bar */}
